@@ -1,4 +1,4 @@
-const SW_VERSION = "v1-1796235874422";
+const SW_VERSION = "v1-1796236760463";
 
 const CACHE_PREFIX = "nomadpack-";
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${SW_VERSION}`;
@@ -9,15 +9,15 @@ const ACTIVE_CACHES = [SHELL_CACHE, STATIC_CACHE, API_CACHE];
 const PRECACHE_ASSETS = [
   "./",
   "./api/gear.json",
-  "./assets/DashboardPage-Cj-zsnhO.js",
-  "./assets/ExpeditionsPage-B-AT72Sh.js",
-  "./assets/index-C9Y7K0ap.js",
+  "./assets/DashboardPage-DsBz_oU5.js",
+  "./assets/ExpeditionsPage-CsZ8g7vt.js",
+  "./assets/index-CJZgPNbE.js",
   "./assets/index-CRIM0lhL.css",
-  "./assets/NotFoundPage-C5N9oD8K.js",
-  "./assets/OfflinePage-ev_M6nUx.js",
-  "./assets/plus-642PZWU2.js",
-  "./assets/ProfilePage-C7muxq5S.js",
-  "./assets/trash-D83OCy6P.js",
+  "./assets/NotFoundPage-BhgCn1iA.js",
+  "./assets/OfflinePage-C1ALEZUl.js",
+  "./assets/plus-OYp_j2wL.js",
+  "./assets/ProfilePage-B1LkrUsv.js",
+  "./assets/trash-ClXhymRS.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./index.html",
