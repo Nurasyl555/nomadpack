@@ -1,0 +1,1 @@
+import{B as e,R as t}from"./index-C9Y7K0ap.js";var n=t();function r(){return(0,n.jsxs)(`section`,{className:`page`,children:[(0,n.jsx)(`h1`,{children:`404 — Trail Not Found`}),(0,n.jsx)(`p`,{children:`The route you requested does not exist on the map.`}),(0,n.jsx)(e,{to:`/`,className:`btn btn--primary`,children:`Return Home`})]})}export{r as default};

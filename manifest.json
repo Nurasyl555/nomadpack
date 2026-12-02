@@ -1,0 +1,25 @@
+{
+  "name": "NomadPack — Outdoor Gear & Expedition Planner",
+  "short_name": "NomadPack",
+  "description": "Browse 112+ hiking gear items, plan mountain expeditions, pack backpacks with weight & weather checks, and use offline in the backcountry.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0b1412",
+  "background_color": "#0b1412",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

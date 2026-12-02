@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NomadPack — Offline</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0b1412;
+        color: #edf5f1;
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 1.5rem;
+        text-align: center;
+      }
+      .card {
+        max-width: 440px;
+        background: #111e1a;
+        border: 1px solid #253b34;
+        border-radius: 14px;
+        padding: 2rem;
+      }
+      h1 {
+        margin-top: 0;
+        color: #34d399;
+      }
+      p {
+        color: #9eb3aa;
+        line-height: 1.5;
+      }
+      button {
+        margin-top: 1rem;
+        background: #34d399;
+        color: #052e22;
+        border: none;
+        border-radius: 9px;
+        padding: 0.65rem 1.25rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>You Are Offline</h1>
+      <p>
+        NomadPack cannot reach the network right now and this page was not cached yet.
+        Reconnect to sync your cloud expeditions or reload once signal returns.
+      </p>
+      <button onclick="window.location.href='./'">Retry Connection</button>
+    </main>
+  </body>
+</html>
