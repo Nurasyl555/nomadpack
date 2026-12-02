@@ -69,13 +69,19 @@ export default function Navbar() {
           </div>
 
           <div className="navbar__actions">
-            <span
+            <Link
+              to="/offline"
               className={`network-pill ${isOnline ? "network-pill--online" : "network-pill--offline"}`}
-              title={isOnline ? "Connected to network" : "Offline mode active"}
+              title={
+                isOnline
+                  ? "Online — click to inspect PWA cache & offline tools"
+                  : "Offline mode active — click for cache status"
+              }
+              onClick={closeMenu}
             >
               {isOnline ? <Wifi size={14} /> : <WifiOff size={14} />}
               <span>{isOnline ? "Online" : "Offline"}</span>
-            </span>
+            </Link>
 
             {canInstall && (
               <button

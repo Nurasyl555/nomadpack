@@ -82,7 +82,10 @@ function ensureUserExpeditions(userId) {
   const existing = storageService.getExpeditions(userId);
   if (existing !== null) return existing;
 
-  const seed = userId ? [] : INITIAL_GUEST_EXPEDITIONS;
+  const seed = INITIAL_GUEST_EXPEDITIONS.map((exp, idx) => ({
+    ...exp,
+    id: userId ? `exp-${userId.slice(0, 6)}-${idx + 1}` : exp.id
+  }));
   storageService.saveExpeditions(userId, seed);
   return seed;
 }

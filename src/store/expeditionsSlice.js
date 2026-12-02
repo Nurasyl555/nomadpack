@@ -86,7 +86,8 @@ const initialState = {
   mutating: false,
   error: null,
   actionMessage: null,
-  selectedExpeditionId: null
+  selectedExpeditionId: null,
+  currentRequestId: null
 };
 
 const expeditionsSlice = createSlice({
@@ -110,20 +111,28 @@ const expeditionsSlice = createSlice({
     };
 
     builder
-      .addCase(fetchExpeditions.pending, (state) => {
+      .addCase(fetchExpeditions.pending, (state, action) => {
         state.loading = true;
         state.error = null;
+        state.currentRequestId = action.meta.requestId;
       })
       .addCase(fetchExpeditions.fulfilled, (state, action) => {
+        if (state.currentRequestId !== action.meta.requestId) return;
         state.loading = false;
         state.items = action.payload;
         if (!state.selectedExpeditionId && action.payload.length > 0) {
           state.selectedExpeditionId = action.payload[0].id;
+        } else if (
+          state.selectedExpeditionId &&
+          !action.payload.some((e) => e.id === state.selectedExpeditionId)
+        ) {
+          state.selectedExpeditionId = action.payload[0]?.id || null;
         }
       })
       .addCase(fetchExpeditions.rejected, (state, action) => {
-        if (action.error?.name === "AbortError") return;
+        if (state.currentRequestId !== action.meta.requestId) return;
         state.loading = false;
+        if (action.error?.name === "AbortError" || action.meta?.aborted) return;
         state.error = action.payload || action.error?.message || "Failed to load expeditions.";
       })
       .addCase(createExpeditionThunk.pending, (state) => {

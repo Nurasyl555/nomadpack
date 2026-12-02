@@ -3,16 +3,17 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 const PwaContext = createContext(null);
 
 export function PwaProvider({ children }) {
-  const [isOnline, setIsOnline] = useState(
+  const [browserOnline, setBrowserOnline] = useState(
     typeof navigator !== "undefined" ? navigator.onLine : true
   );
+  const [simulatedOffline, setSimulatedOffline] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [swReady, setSwReady] = useState(false);
 
   useEffect(() => {
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
+    const handleOnline = () => setBrowserOnline(true);
+    const handleOffline = () => setBrowserOnline(false);
 
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
@@ -73,16 +74,35 @@ export function PwaProvider({ children }) {
     }
   }, []);
 
+  const toggleSimulatedOffline = useCallback(() => {
+    setSimulatedOffline((prev) => !prev);
+  }, []);
+
+  const isOnline = browserOnline && !simulatedOffline;
+
   const value = useMemo(
     () => ({
       isOnline,
+      browserOnline,
+      simulatedOffline,
       canInstall: Boolean(installPrompt) && !isInstalled,
       isInstalled,
       swReady,
       promptInstall,
-      clearPwaCaches
+      clearPwaCaches,
+      toggleSimulatedOffline
     }),
-    [isOnline, installPrompt, isInstalled, swReady, promptInstall, clearPwaCaches]
+    [
+      isOnline,
+      browserOnline,
+      simulatedOffline,
+      installPrompt,
+      isInstalled,
+      swReady,
+      promptInstall,
+      clearPwaCaches,
+      toggleSimulatedOffline
+    ]
   );
 
   return <PwaContext.Provider value={value}>{children}</PwaContext.Provider>;

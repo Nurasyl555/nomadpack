@@ -44,12 +44,12 @@ export function AuthProvider({ children }) {
       return undefined;
     }
 
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      if (currentUser) {
-        await userDataService.hydrateUserState(currentUser.uid);
-      }
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setLoading(false);
+      if (currentUser) {
+        void userDataService.hydrateUserState(currentUser.uid);
+      }
     });
 
     return () => unsubscribe();

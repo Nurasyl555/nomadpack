@@ -12,8 +12,16 @@ import {
 import { usePwa } from "../context/PwaContext.jsx";
 
 export default function OfflinePage() {
-  const { isOnline, swReady, isInstalled, canInstall, promptInstall, clearPwaCaches } =
-    usePwa();
+  const {
+    isOnline,
+    simulatedOffline,
+    swReady,
+    isInstalled,
+    canInstall,
+    promptInstall,
+    clearPwaCaches,
+    toggleSimulatedOffline
+  } = usePwa();
   const [cacheStats, setCacheStats] = useState([]);
   const [statusNote, setStatusNote] = useState("");
 
@@ -122,6 +130,16 @@ export default function OfflinePage() {
         )}
 
         <div className="panel__actions">
+          <button
+            type="button"
+            className={`btn ${simulatedOffline ? "btn--primary" : "btn--accent"}`}
+            onClick={toggleSimulatedOffline}
+          >
+            {simulatedOffline ? <Wifi size={15} /> : <WifiOff size={15} />}
+            <span>
+              {simulatedOffline ? "Restore Online Indicator" : "Simulate Offline Mode"}
+            </span>
+          </button>
           {canInstall && (
             <button type="button" className="btn btn--primary" onClick={promptInstall}>
               <Download size={15} />
