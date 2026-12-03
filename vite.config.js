@@ -15,7 +15,12 @@ function nomadpackPwaPlugin() {
         results = results.concat(collectFiles(fullPath, baseDir));
       } else {
         const relPath = path.relative(baseDir, fullPath).replace(/\\/g, "/");
-        if (relPath === "sw.js" || relPath === "404.html" || relPath.endsWith(".map")) {
+        if (
+          entry.name.startsWith(".") ||
+          relPath === "sw.js" ||
+          relPath === "404.html" ||
+          relPath.endsWith(".map")
+        ) {
           continue;
         }
         results.push(`./${relPath}`);
