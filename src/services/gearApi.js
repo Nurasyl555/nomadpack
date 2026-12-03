@@ -78,16 +78,31 @@ async function fetchCatalogWithOverrides({ userId = null, signal } = {}) {
   return { items, cacheMeta };
 }
 
-function ensureUserExpeditions(userId) {
-  const existing = storageService.getExpeditions(userId);
-  if (existing !== null) return existing;
-
+function buildSeedExpeditions(userId) {
   const seed = INITIAL_GUEST_EXPEDITIONS.map((exp, idx) => ({
     ...exp,
     id: userId ? `exp-${userId.slice(0, 6)}-${idx + 1}` : exp.id
   }));
+
+  const overrides = storageService.getGearOverrides(userId);
+  for (const exp of seed) {
+    for (const gearId of exp.packedItemIds || []) {
+      overrides[gearId] = {
+        ...(overrides[gearId] || {}),
+        stockStatus: "packed",
+        packedInExpeditionId: exp.id
+      };
+    }
+  }
+  storageService.saveGearOverrides(userId, overrides);
   storageService.saveExpeditions(userId, seed);
   return seed;
+}
+
+function ensureUserExpeditions(userId) {
+  const existing = storageService.getExpeditions(userId);
+  if (existing !== null) return existing;
+  return buildSeedExpeditions(userId);
 }
 
 function persistExpeditions(userId, list) {
@@ -288,6 +303,26 @@ export const gearApi = {
       packedItems: [],
       evaluation: evaluateExpeditionLoadout(newExpedition, [])
     };
+  },
+
+  async seedStarterExpeditions({ userId = null } = {}) {
+    await delay(120);
+    const seeded = buildSeedExpeditions(userId);
+    if (userId) {
+      void userDataService.syncUserState(userId);
+    }
+    const { items: catalog } = await fetchCatalogWithOverrides({ userId });
+    const catalogMap = new Map(catalog.map((item) => [item.id, item]));
+    return seeded.map((exp) => {
+      const packedItems = (exp.packedItemIds || [])
+        .map((id) => catalogMap.get(id))
+        .filter(Boolean);
+      return {
+        ...exp,
+        packedItems,
+        evaluation: evaluateExpeditionLoadout(exp, packedItems)
+      };
+    });
   },
 
   async updateExpedition(id, payload, { userId = null } = {}) {

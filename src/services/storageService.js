@@ -1,4 +1,4 @@
-const PREFIX = "nomadpack_v1";
+const PREFIX = "nomadpack_v2";
 
 function safeParse(raw, fallback) {
   if (!raw) return fallback;

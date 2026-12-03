@@ -41,10 +41,17 @@ export const userDataService = {
         if (Array.isArray(data.lockerIds)) {
           storageService.saveLocker(userId, data.lockerIds);
         }
-        if (Array.isArray(data.expeditions)) {
+        if (
+          Array.isArray(data.expeditions) &&
+          (data.schemaVersion >= 2 || data.expeditions.length > 0)
+        ) {
           storageService.saveExpeditions(userId, data.expeditions);
         }
-        if (data.gearOverrides && typeof data.gearOverrides === "object") {
+        if (
+          data.gearOverrides &&
+          typeof data.gearOverrides === "object" &&
+          data.schemaVersion >= 2
+        ) {
           storageService.saveGearOverrides(userId, data.gearOverrides);
         }
         return data;
@@ -64,6 +71,7 @@ export const userDataService = {
     if (!userId || !isCloudReady()) return false;
 
     const payload = {
+      schemaVersion: 2,
       lockerIds: storageService.getLocker(userId),
       expeditions: storageService.getExpeditions(userId) || [],
       gearOverrides: storageService.getGearOverrides(userId),

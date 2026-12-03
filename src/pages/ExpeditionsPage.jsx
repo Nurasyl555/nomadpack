@@ -29,6 +29,7 @@ import {
   deleteExpeditionThunk,
   fetchExpeditions,
   packGearThunk,
+  seedExpeditionsThunk,
   setSelectedExpeditionId,
   unpackGearThunk,
   updateExpeditionThunk
@@ -194,17 +195,27 @@ export default function ExpeditionsPage() {
         <StatusView
           type="empty"
           title="No expeditions planned yet"
-          message="Create your first expedition to start packing gear and running survival checks."
+          message="Create your first expedition or load 2 ready-made mountain trips to test packing and survival checks."
           onRetry={() => dispatch(fetchExpeditions({ userId }))}
           action={
-            <button
-              type="button"
-              className="btn btn--primary"
-              onClick={() => setFormMode("create")}
-            >
-              <Plus size={16} />
-              <span>Create First Expedition</span>
-            </button>
+            <>
+              <button
+                type="button"
+                className="btn btn--secondary"
+                disabled={mutating}
+                onClick={() => dispatch(seedExpeditionsThunk({ userId }))}
+              >
+                <span>Load Sample Expeditions</span>
+              </button>
+              <button
+                type="button"
+                className="btn btn--primary"
+                onClick={() => setFormMode("create")}
+              >
+                <Plus size={16} />
+                <span>Create First Expedition</span>
+              </button>
+            </>
           }
         />
       )}

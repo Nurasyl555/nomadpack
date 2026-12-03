@@ -13,6 +13,17 @@ export const fetchExpeditions = createAsyncThunk(
   }
 );
 
+export const seedExpeditionsThunk = createAsyncThunk(
+  "expeditions/seedStarter",
+  async ({ userId = null } = {}, { rejectWithValue }) => {
+    try {
+      return await gearApi.seedStarterExpeditions({ userId });
+    } catch (err) {
+      return rejectWithValue(err?.message || "Failed to load starter expeditions.");
+    }
+  }
+);
+
 export const createExpeditionThunk = createAsyncThunk(
   "expeditions/create",
   async ({ payload, userId = null }, { rejectWithValue }) => {
@@ -217,6 +228,20 @@ const expeditionsSlice = createSlice({
       .addCase(completeExpeditionThunk.rejected, (state, action) => {
         state.mutating = false;
         state.error = action.payload || "Could not complete expedition.";
+      })
+      .addCase(seedExpeditionsThunk.pending, (state) => {
+        state.mutating = true;
+        state.error = null;
+      })
+      .addCase(seedExpeditionsThunk.fulfilled, (state, action) => {
+        state.mutating = false;
+        state.items = action.payload;
+        state.selectedExpeditionId = action.payload[0]?.id || null;
+        state.actionMessage = "Starter mountain expeditions loaded.";
+      })
+      .addCase(seedExpeditionsThunk.rejected, (state, action) => {
+        state.mutating = false;
+        state.error = action.payload || "Could not load starter expeditions.";
       });
   }
 });
