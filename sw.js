@@ -1,4 +1,4 @@
-const SW_VERSION = "v1-1796236760463";
+const SW_VERSION = "v1-1796273179392";
 
 const CACHE_PREFIX = "nomadpack-";
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${SW_VERSION}`;
